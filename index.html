@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Color Palette Generator + Color Picker</title>
+<style>
+    body { font-family: Arial; text-align: center; background: #f4f4f4; padding: 20px; }
+    #palette { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+    .color-box {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 2px solid #ddd;
+        transition: 0.2s;
+    }
+    .color-box:hover { transform: scale(1.1); }
+    #selectedColor {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: white;
+        display: inline-block;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 18px;
+    }
+    #pickerBox {
+        width: 80px;
+        height: 80px;
+        margin: 20px auto;
+        border-radius: 10px;
+        border: 2px solid #aaa;
+    }
+</style>
+</head>
+<body>
+
+<h2>Color Palette Generator</h2>
+
+<!-- Tombol generate -->
+<button onclick="generatePalette()">Generate Colors</button>
+
+<!-- Color palette -->
+<div id="palette"></div>
+
+<hr style="margin: 30px;">
+
+<!-- Pen / Color Picker -->
+<h3>PEN: Pilih Warna Sendiri</h3>
+<input type="color" id="colorPicker" onchange="pickColor()" style="width:60px; height:40px; cursor:pointer;">
+<div id="pickerBox"></div>
+
+<!-- Warna yang dipilih -->
+<div id="selectedColor">Klik warna atau pilih sendiri untuk menyalin kode</div>
+
+<script>
+function randomColor() {
+    return "#" + Math.floor(Math.random() * 16777215)
+        .toString(16)
+        .padStart(6, "0");
+}
+
+function generatePalette() {
+    const palette = document.getElementById("palette");
+    palette.innerHTML = "";
+
+    for (let i = 0; i < 5; i++) {
+        const color = randomColor();
+        const box = document.createElement("div");
+
+        box.className = "color-box";
+        box.style.background = color;
+
+        box.onclick = () => copyColor(color);
+
+        palette.appendChild(box);
+    }
+}
+
+function pickColor() {
+    const color = document.getElementById("colorPicker").value;
+    document.getElementById("pickerBox").style.background = color;
+
+    copyColor(color);
+}
+
+function copyColor(color) {
+    navigator.clipboard.writeText(color);
+    document.getElementById("selectedColor").textContent = color + " (copied!)";
+}
+</script>
+
+</body>
+</html>
